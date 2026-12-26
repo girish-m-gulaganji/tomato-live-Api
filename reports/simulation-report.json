@@ -1,0 +1,53 @@
+{
+  "startedAt": "2026-12-25T15:53:24.794Z",
+  "endedAt": "2026-12-25T15:55:00.339Z",
+  "config": {
+    "orders": 200,
+    "riders": 100,
+    "restaurants": 10,
+    "customers": 200,
+    "riderCapacity": 2,
+    "locationIntervalMs": 5000,
+    "concurrency": 25,
+    "baseUrl": "http://localhost:5000"
+  },
+  "metrics": {
+    "totalOrdersCreated": 200,
+    "totalOrdersDelivered": 195,
+    "failedOrders": 5,
+    "avgDispatchLatencyMs": 8926.29,
+    "p95DispatchLatencyMs": 21599,
+    "avgApiResponseTimeMs": 150.19,
+    "totalLocationUpdates": 2290,
+    "offersAccepted": 195,
+    "offersRejected": 0,
+    "offerTimeoutCount": 5,
+    "offerAcceptanceRate": 0.975,
+    "duplicateAssignmentCount": 0,
+    "capacityViolationCount": 0,
+    "totalDurationMs": 95544,
+    "errors": [
+      {
+        "stage": "dispatch_wait",
+        "message": "Order 152cbbee-b4dc-4dfe-91ef-66966dd64182 was not assigned within timeout"
+      },
+      {
+        "stage": "dispatch_wait",
+        "message": "Order 85b852fb-0782-4330-a09c-c5c44a5db200 was not assigned within timeout"
+      },
+      {
+        "stage": "dispatch_wait",
+        "message": "Order 8936a073-47a0-4803-8218-68401d029559 was not assigned within timeout"
+      },
+      {
+        "stage": "dispatch_wait",
+        "message": "Order 7437bfbb-c6db-4675-88a4-9de1819ee9e1 was not assigned within timeout"
+      },
+      {
+        "stage": "dispatch_wait",
+        "message": "Order 57393824-4ec4-4451-9fd4-b96fdb5b2ac6 was not assigned within timeout"
+      }
+    ]
+  },
+  "invariantsPassed": true
+}
