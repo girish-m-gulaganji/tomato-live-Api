@@ -1,4 +1,4 @@
-import express, { Express } from "express";
+import express, { Express, NextFunction, Request, Response } from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
@@ -48,7 +48,7 @@ export function createApp(): Express {
   });
   app.use(
     ["/docs", "/api/docs"],
-    (_req, res, next) => {
+    (_req: Request, res: Response, next: NextFunction) => {
       // Remove the strict global CSP so Swagger UI's inline bootstrap scripts execute cleanly.
       res.removeHeader("Content-Security-Policy");
       next();
