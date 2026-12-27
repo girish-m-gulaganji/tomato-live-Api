@@ -581,6 +581,42 @@ const swaggerDefinition = {
         }
       }
     },
+    "/api/restaurants": {
+      get: {
+        tags: ["Restaurants"],
+        summary: "List active restaurants",
+        description: "Returns active restaurants and their UUIDs for placing orders via POST /api/orders.",
+        responses: {
+          "200": {
+            description: "Active restaurants retrieved",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    success: { type: "boolean", example: true },
+                    message: { type: "string", example: "Active restaurants retrieved" },
+                    data: {
+                      type: "array",
+                      items: {
+                        type: "object",
+                        properties: {
+                          id: { type: "string", format: "uuid" },
+                          name: { type: "string", example: "Spice Garden" },
+                          latitude: { type: "string", example: "12.971599" },
+                          longitude: { type: "string", example: "77.594566" },
+                          isActive: { type: "boolean", example: true }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/orders": {
       post: {
         tags: ["Orders"],

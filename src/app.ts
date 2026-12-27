@@ -8,6 +8,7 @@ import { openApiSpec } from "./config/swagger";
 import healthRouter from "./routes/health.routes";
 import authRouter from "./modules/auth/auth.routes";
 import ordersRouter from "./modules/orders/orders.routes";
+import restaurantsRouter from "./modules/restaurants/restaurants.routes";
 import trackingRouter from "./modules/tracking/tracking.routes";
 import ridersRouter from "./modules/riders/riders.routes";
 import dispatchRouter from "./modules/dispatch/dispatch.routes";
@@ -59,6 +60,7 @@ export function createApp(): Express {
 
   app.use("/api/health", healthRouter);
   app.use("/api/auth", authRouter);
+  app.use("/api/restaurants", restaurantsRouter);
   app.use("/api/orders", ordersRouter);
   app.use("/api/orders", trackingRouter);
   app.use("/api/riders", ridersRouter);
