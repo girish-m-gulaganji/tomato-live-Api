@@ -34,12 +34,25 @@ export function createApp(): Express {
     })
   );
 
+  app.get("/", (_req, res) => {
+    res.status(200).json({
+      success: true,
+      message: "Tomato Live API is running",
+      docs: "/docs",
+      health: "/api/health/ready"
+    });
+  });
+
   app.get(["/docs.json", "/api/docs.json"], (_req, res) => {
     res.status(200).json(openApiSpec);
   });
   app.use(
     ["/docs", "/api/docs"],
-    helmet({ contentSecurityPolicy: false }),
+    (_req, res, next) => {
+      // Remove the strict global CSP so Swagger UI's inline bootstrap scripts execute cleanly.
+      res.removeHeader("Content-Security-Policy");
+      next();
+    },
     swaggerUi.serve,
     swaggerUi.setup(openApiSpec)
   );
